@@ -3,6 +3,7 @@ import { handleLogin, handleSignup } from '../controllers/auth.js';
 import { loginLimiter } from '../lib/loginRatelimit.js';
 import { userMiddleware } from '../middleware/user.js';
 import { userProfile } from '../controllers/user.js';
+import passport from '../lib/passPort.js';
 
 
 const authRoute = express.Router();
