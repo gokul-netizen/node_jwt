@@ -4,17 +4,10 @@ import { GenerateToken } from "../lib/jwt.js";
 
 const googleRoute = express.Router();
 
-googleRoute.get(
-  "/google/login",
-  passport.authenticate("google", { scope: ["profile", "email"] }),
-);
+googleRoute.get("/google", passport.authenticate("google", { scope: ["profile", "email"] }));
 
-googleRoute.get(
-  "/google/callback",
-  passport.authenticate("google", {
-    session: false,
-  }),
-  (req, res) => {
+googleRoute.get("/google/callback", passport.authenticate("google", { session: false}), (req, res) => {
+  
     const token = GenerateToken(req.user.id, req.user.email);
 
     res.cookie("Token", token, {
